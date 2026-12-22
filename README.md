@@ -6,6 +6,45 @@ A Claude Engineering Skill for building production-grade REST APIs with **Node.j
 
 This is a Claude Code / Claude Agent Skill package, not an application. Install or reference it so Claude follows these standards when building or reviewing a Node/Express backend. See [SKILL.md](SKILL.md) for the entry point Claude reads first.
 
+## Installing this skill in a project
+
+Claude Code loads skills from specific directories. Pick one of the following depending on scope:
+
+### Option A — Project-local skill (this project only)
+
+1. From your project's root, create the skills folder if it doesn't exist:
+   ```powershell
+   New-Item -ItemType Directory -Force .claude/skills
+   ```
+2. Copy (don't move, if you want to keep a master copy) this whole `node-express-engineering/` folder into it:
+   ```powershell
+   Copy-Item -Recurse "D:\Skills\node-express-engineering" ".claude\skills\node-express-engineering"
+   ```
+   Resulting path: `<your-project>/.claude/skills/node-express-engineering/SKILL.md`.
+3. Commit `.claude/skills/node-express-engineering/` to the project repo so every contributor (and every future Claude Code session) gets it automatically — no further configuration needed. Claude Code discovers any `SKILL.md` under `.claude/skills/` on its own.
+4. Restart the Claude Code session (or start a new one) in that project so the skill list refreshes.
+
+### Option B — Personal skill (available in every project you open)
+
+1. Copy the folder into your user-level skills directory instead of the project:
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
+   Copy-Item -Recurse "D:\Skills\node-express-engineering" "$env:USERPROFILE\.claude\skills\node-express-engineering"
+   ```
+2. It's now available in every project opened under your user account — nothing project-specific to commit.
+
+### Option C — Reference it without copying (quickest, least portable)
+
+If you just want this session or a specific task to follow these standards without installing anything, point Claude at the folder directly, e.g.: "Follow the standards in `D:\Skills\node-express-engineering\SKILL.md` while building this API." This works for one-off use but won't auto-trigger in future sessions the way an installed skill does, and it won't travel with the repo to other contributors.
+
+### Verifying it loaded
+
+Start a new Claude Code session in the target project and ask something that matches the skill's trigger description (e.g., "set up a new Express REST endpoint for orders"). If installed correctly, Claude should mention following this skill's conventions (layering, Zod validation, Prisma repository pattern, etc.) without being told to. You can also explicitly invoke it by name if your Claude Code setup supports `/skill-name` or an equivalent skill-listing command.
+
+### Updating the skill later
+
+Since `references/` is the source of truth (not `SKILL.md`), re-copy the whole folder (Options A/B) to pick up changes — don't hand-patch only `SKILL.md` in an installed copy, since it will drift from the reference docs it links to.
+
 ## Structure
 
 ```

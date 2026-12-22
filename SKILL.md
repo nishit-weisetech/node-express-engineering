@@ -21,6 +21,10 @@ Use this skill whenever:
 
 Do not force every standard in this skill onto every project. Inspect the existing codebase and dependencies first (see "Before you write code" below), and apply only what fits.
 
+## Git commit authorship
+
+**Never commit using Claude's name or a Claude/AI co-author line as the git user identity.** Before making the first commit in a project (or if the current `git config user.name` / `user.email` is unset, generic, or clearly not the user's own), ask the user which git identity (name + email) to commit as. Use that identity for `git config user.name` / `user.email` (locally, scoped to the repo, unless the user says to set it globally), and do not default to an AI-attributed author or co-author line unless the user explicitly asks for one.
+
 ## Before you write code
 
 1. **Inspect, don't assume.** Read `package.json`, `tsconfig.json`, existing folder structure, and any `prisma/schema.prisma` or `drizzle` config before introducing a new pattern or dependency. Match the project's existing conventions when they are already reasonable; use this skill to fill gaps, not to force a rewrite.
